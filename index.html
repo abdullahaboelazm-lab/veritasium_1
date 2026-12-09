@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-depth="fan">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veritasium — An Element of Truth | Interactive Science Lab</title>
+  <meta name="description" content="Explore physics, engineering, and counterintuitive science inspired by the Veritasium YouTube channel. Interactive simulations, misconception quiz, and episode explorer for all ages." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="brand" aria-label="Veritasium Hub Home">
+        <span class="brand-tile">
+          <span class="tile-num">i</span>
+          <span class="tile-sym">Ve</span>
+        </span>
+        <span class="brand-text">
+          <strong>Veritasium</strong>
+          <small>An Element of Truth</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#labs">Physics Labs</a>
+        <a href="#quiz">Misconception Quiz</a>
+        <a href="#episodes">Episodes</a>
+        <a href="#method">The Method</a>
+      </nav>
+
+      <div class="nav-controls">
+        <!-- Global Age & Depth Mode Switcher -->
+        <div class="depth-switcher" role="group" aria-label="Explanation Depth Mode">
+          <button class="depth-btn" data-depth="kid" title="Simple, playful analogies (Ages 6–12)">
+            <span class="depth-dot"></span>Kid
+          </button>
+          <button class="depth-btn active" data-depth="fan" title="Clear intuition & real science (Teens & Adults)">
+            <span class="depth-dot"></span>Science Fan
+          </button>
+          <button class="depth-btn" data-depth="physics" title="Equations, vectors & formal mechanics">
+            <span class="depth-dot"></span>Deep Physics
+          </button>
+        </div>
+
+        <button class="icon-btn" id="watchlistToggle" aria-label="Open Watchlist">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span class="badge" id="watchlistCount">0</span>
+        </button>
+
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle Light and Dark Theme" title="Toggle Theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Active Depth Mode Banner -->
+  <div class="mode-strip" id="modeStrip">
+    <div class="container mode-strip-inner">
+      <span class="mode-pill" id="modeBadge">Science Fan Mode</span>
+      <p id="modeDescription">Balanced curiosity: clear mental models, real experiments, and zero fluff. Switch modes above anytime!</p>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <canvas id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="pulse-dot"></span>
+          Interactive Science &amp; Engineering Discovery Hub
+        </div>
+        <h1>Question Your Intuition. <span class="gradient-text">Discover the Truth.</span></h1>
+        <p class="hero-lead" data-adaptive="hero-lead">
+          Inspired by Derek Muller’s <strong>Veritasium</strong>, this playground turns counterintuitive physics into hands-on experiments. Don’t just watch science—test your predictions, break your assumptions, and watch the universe surprise you.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#labs" class="btn btn-primary">Launch Physics Labs</a>
+          <a href="#quiz" class="btn btn-secondary">Take the Misconception Quiz</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-card">
+            <span class="stat-val">21.5M+</span>
+            <span class="stat-label">Curious Minds</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-val">4.6B+</span>
+            <span class="stat-label">Total Views</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-val">42.0</span>
+            <span class="stat-label">Atomic Mass of Truth</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D Tilt & Click-to-Flip Periodic Element Tile -->
+      <div class="hero-visual">
+        <div class="tile-stage" id="tileStage">
+          <div class="ve-card" id="veCard" tabindex="0" role="button" aria-label="Flip the Veritasium Periodic Tile">
+            <div class="ve-face ve-front">
+              <div class="ve-top">
+                <span class="ve-atomic">i</span>
+                <span class="ve-tag">ELEMENT OF TRUTH</span>
+              </div>
+              <div class="ve-symbol">Ve</div>
+              <div class="ve-name">Veritasium</div>
+              <div class="ve-mass">42.0</div>
+              <div class="ve-hint">Move cursor to tilt &bull; Click to flip</div>
+            </div>
+            <div class="ve-face ve-back">
+              <div class="ve-back-header">
+                <span>ELEMENT PROFILE</span>
+                <span>Ve-42</span>
+              </div>
+              <h3>Why <em>i</em> &amp; 42.0?</h3>
+              <ul class="ve-facts">
+                <li><strong>Atomic Number <em>i</em>:</strong> The imaginary unit (&radic;-1), because Veritasium is an imaginary element.</li>
+                <li><strong>Atomic Mass 42.0:</strong> A nod to <em>The Hitchhiker's Guide to the Galaxy</em>—the answer to life, the universe, and everything.</li>
+                <li><strong>Founder:</strong> Derek Muller, PhD in Physics Education Research.</li>
+                <li><strong>Core Philosophy:</strong> Confront the misconception first; true learning starts with surprise.</li>
+              </ul>
+              <div class="ve-hint">Click again to return</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Physics Labs Section -->
+  <section class="section" id="labs">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Hands-On Simulations</span>
+        <h2>Interactive Veritasium Physics Labs</h2>
+        <p class="section-sub">Tweak real physical parameters, toggle force vectors, and slow down time in three iconic experiments featured on the channel.</p>
+      </div>
+
+      <div class="lab-tabs" role="tablist" aria-label="Physics Experiments">
+        <button class="lab-tab active" role="tab" aria-selected="true" data-lab="magnus">
+          <span class="tab-num">01</span>
+          <span>Magnus Dam Drop</span>
+        </button>
+        <button class="lab-tab" role="tab" aria-selected="false" data-lab="blackbird">
+          <span class="tab-num">02</span>
+          <span>Faster Than The Wind</span>
+        </button>
+        <button class="lab-tab" role="tab" aria-selected="false" data-lab="slinky">
+          <span class="tab-num">03</span>
+          <span>Falling Slinky Paradox</span>
+        </button>
+      </div>
+
+      <!-- LAB 1: MAGNUS EFFECT -->
+      <div class="lab-panel active" id="lab-magnus">
+        <div class="lab-grid">
+          <div class="canvas-wrap">
+            <canvas id="magnusCanvas" width="760" height="460"></canvas>
+            <div class="canvas-hud">
+              <div class="hud-item"><span>Height</span><strong id="magnusHeight">126.5 m</strong></div>
+              <div class="hud-item"><span>Horizontal Drift</span><strong id="magnusDrift">0.0 m</strong></div>
+              <div class="hud-item"><span>Speed</span><strong id="magnusSpeed">0.0 m/s</strong></div>
+            </div>
+          </div>
+
+          <div class="lab-controls">
+            <h3>Gordon Dam Basketball Drop</h3>
+            <p class="lab-explain" data-adaptive="magnus-explain"></p>
+
+            <div class="control-group">
+              <label for="spinSlider">Backspin Rate <span class="val-pill" id="spinVal">900 RPM</span></label>
+              <input type="range" id="spinSlider" min="0" max="1500" step="50" value="900" />
+            </div>
+
+            <div class="control-group">
+              <label for="damWindSlider">Crosswind <span class="val-pill" id="damWindVal">0 m/s</span></label>
+              <input type="range" id="damWindSlider" min="-10" max="10" step="1" value="0" />
+            </div>
+
+            <div class="toggle-row">
+              <label class="switch-label">
+                <input type="checkbox" id="magnusVectors" checked />
+                <span>Show Force Vectors</span>
+              </label>
+              <label class="switch-label">
+                <input type="checkbox" id="magnusSlowMo" />
+                <span>Slow Motion (0.35&times;)</span>
+              </label>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn-primary" id="magnusDropBtn">Drop Basketball</button>
+              <button class="btn btn-secondary" id="magnusResetBtn">Reset</button>
+            </div>
+
+            <div class="legend">
+              <span><i class="dot dot-red"></i>Gravity (mg)</span>
+              <span><i class="dot dot-cyan"></i>Magnus Force</span>
+              <span><i class="dot dot-amber"></i>Air Drag</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 2: BLACKBIRD DWFTTW -->
+      <div class="lab-panel" id="lab-blackbird">
+        <div class="lab-grid">
+          <div class="canvas-wrap">
+            <canvas id="blackbirdCanvas" width="760" height="460"></canvas>
+            <div class="canvas-hud">
+              <div class="hud-item"><span>Wind Speed</span><strong id="bbWindRead">10.0 m/s</strong></div>
+              <div class="hud-item"><span>Cart Speed</span><strong id="bbCartRead">0.0 m/s</strong></div>
+              <div class="hud-item"><span>Speed Ratio</span><strong id="bbRatioRead">0.00&times; wind</strong></div>
+            </div>
+            <div class="bet-banner" id="betBanner">BET WON! Exceeding Wind Speed ($10,000)</div>
+          </div>
+
+          <div class="lab-controls">
+            <h3>Downwind Faster Than The Wind</h3>
+            <p class="lab-explain" data-adaptive="blackbird-explain"></p>
+
+            <div class="control-group">
+              <label for="bbWindSlider">True Tailwind Speed <span class="val-pill" id="bbWindVal">10 m/s</span></label>
+              <input type="range" id="bbWindSlider" min="4" max="18" step="1" value="10" />
+            </div>
+
+            <div class="control-group">
+              <label for="bbPitchSlider">Propeller Efficiency &amp; Pitch <span class="val-pill" id="bbPitchVal">85%</span></label>
+              <input type="range" id="bbPitchSlider" min="30" max="95" step="5" value="85" />
+            </div>
+
+            <div class="toggle-row">
+              <label class="switch-label">
+                <input type="checkbox" id="bbVectors" checked />
+                <span>Show Thrust &amp; Relative Wind</span>
+              </label>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn-primary" id="bbStartBtn">Release Brakes</button>
+              <button class="btn btn-secondary" id="bbResetBtn">Reset Cart</button>
+            </div>
+
+            <div class="legend">
+              <span><i class="dot dot-cyan"></i>Propeller Thrust</span>
+              <span><i class="dot dot-amber"></i>Wheel Drive Drag</span>
+              <span><i class="dot dot-green"></i>Wind Streamlines</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB 3: FALLING SLINKY -->
+      <div class="lab-panel" id="lab-slinky">
+        <div class="lab-grid">
+          <div class="canvas-wrap">
+            <canvas id="slinkyCanvas" width="760" height="460"></canvas>
+            <div class="canvas-hud">
+              <div class="hud-item"><span>Time</span><strong id="slinkyTime">0.00 s</strong></div>
+              <div class="hud-item"><span>Bottom Coil</span><strong id="slinkyState">Holding</strong></div>
+              <div class="hud-item"><span>Center of Mass</span><strong id="slinkyCom">0.00 m</strong></div>
+            </div>
+          </div>
+
+          <div class="lab-controls">
+            <h3>The Levitating Slinky Paradox</h3>
+            <p class="lab-explain" data-adaptive="slinky-explain"></p>
+
+            <div class="control-group">
+              <label for="stiffnessSlider">Spring Stiffness (k) <span class="val-pill" id="stiffnessVal">Medium</span></label>
+              <input type="range" id="stiffnessSlider" min="1" max="3" step="1" value="2" />
+            </div>
+
+            <div class="toggle-row">
+              <label class="switch-label">
+                <input type="checkbox" id="slinkySlowMo" checked />
+                <span>Super Slow-Mo (0.18&times;)</span>
+              </label>
+              <label class="switch-label">
+                <input type="checkbox" id="slinkyVectors" checked />
+                <span>Show Tension vs. Gravity</span>
+              </label>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn-primary" id="slinkyDropBtn">Release Top Coil</button>
+              <button class="btn btn-secondary" id="slinkyResetBtn">Re-hang Slinky</button>
+            </div>
+
+            <div class="legend">
+              <span><i class="dot dot-cyan"></i>Upward Tension</span>
+              <span><i class="dot dot-red"></i>Downward Gravity</span>
+              <span><i class="dot dot-amber"></i>Center of Mass (falls at g)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Misconception Quiz Section -->
+  <section class="section section-alt" id="quiz">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Confront Your Intuition</span>
+        <h2>The Veritasium Misconception Challenge</h2>
+        <p class="section-sub">Most people interviewed on the street miss these 5 classic science puzzles. Predict first—then uncover the real physics adapted to your selected mode.</p>
+      </div>
+
+      <div class="quiz-shell" id="quizShell">
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quizProgressFill"></div>
+        </div>
+
+        <div class="quiz-meta">
+          <span id="quizCounter">Question 1 of 5</span>
+          <span id="quizScoreLive">Truth Score: 0</span>
+        </div>
+
+        <div id="quizBody">
+          <h3 class="quiz-question" id="quizQuestion"></h3>
+          <div class="quiz-options" id="quizOptions"></div>
+
+          <div class="quiz-reveal hidden" id="quizReveal">
+            <div class="reveal-header" id="revealHeader"></div>
+            <div class="street-bar-wrap">
+              <div class="street-bar-label">
+                <span>Street Interview Comparison</span>
+                <strong id="streetStatText"></strong>
+              </div>
+              <div class="street-track">
+                <div class="street-fill" id="streetFill"></div>
+              </div>
+            </div>
+            <p class="reveal-explanation" id="revealExplanation"></p>
+            <button class="btn btn-primary" id="nextQuestionBtn">Next Puzzle &rarr;</button>
+          </div>
+        </div>
+
+        <div class="quiz-summary hidden" id="quizSummary">
+          <div class="rank-badge" id="rankBadge">Periodic Element Master</div>
+          <h3 id="summaryHeadline"></h3>
+          <p id="summaryCopy"></p>
+          <button class="btn btn-primary" id="restartQuizBtn">Play Again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Curated Episode Explorer -->
+  <section class="section" id="episodes">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Curated Archive</span>
+        <h2>Iconic Veritasium Episodes</h2>
+        <p class="section-sub">Filter by topic, search for a mind-bending question, and save favorites to your personal Watchlist.</p>
+      </div>
+
+      <div class="explorer-bar">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="episodeSearch" placeholder="Search episodes (e.g., Slinky, Enigma, Black Hole, PFAS)..." aria-label="Search episodes" />
+        </div>
+
+        <div class="filter-pills" id="categoryFilters" role="group" aria-label="Episode Categories">
+          <button class="pill active" data-cat="All">All</button>
+          <button class="pill" data-cat="Physics">Physics</button>
+          <button class="pill" data-cat="Engineering">Engineering</button>
+          <button class="pill" data-cat="Math & Logic">Math &amp; Logic</button>
+          <button class="pill" data-cat="Investigative">Investigative</button>
+          <button class="pill" data-cat="Space">Space</button>
+        </div>
+      </div>
+
+      <div class="episodes-grid" id="episodesGrid"></div>
+    </div>
+  </section>
+
+  <!-- The Veritasium Learning Method -->
+  <section class="section section-alt" id="method">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Built on Science Education Research</span>
+        <h2>Why Veritasium Makes Science Unforgettable</h2>
+        <p class="section-sub" data-adaptive="method-sub"></p>
+      </div>
+
+      <div class="method-grid">
+        <article class="method-card">
+          <div class="method-step">01</div>
+          <h3>Confront the Misconception</h3>
+          <p>Derek Muller’s PhD proved that clean, confident explanations often give viewers the <em>illusion</em> of understanding without fixing wrong intuition. Starting with a puzzle forces your brain to commit to a prediction.</p>
+        </article>
+        <article class="method-card">
+          <div class="method-step">02</div>
+          <h3>Experience Cognitive Conflict</h3>
+          <p>When a real experiment contradicts your guess—like a basketball soaring off a dam or a slinky hanging in mid-air—your brain pays sharp attention and opens the door to real conceptual change.</p>
+        </article>
+        <article class="method-card">
+          <div class="method-step">03</div>
+          <h3>Rebuild the Mental Model</h3>
+          <p>Once curiosity peaks, visual models, history, and hands-on testing replace shaky intuition with durable truth you can actually explain to someone else.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-tile small">
+          <span class="tile-num">i</span>
+          <span class="tile-sym">Ve</span>
+        </span>
+        <div>
+          <strong>Veritasium Interactive Fan Hub</strong>
+          <p>An educational tribute celebrating curiosity, physics, and engineering for all ages.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.youtube.com/@veritasium" target="_blank" rel="noopener noreferrer">Official YouTube Channel &nearr;</a>
+        <a href="#hero">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Watchlist Slide-Out Drawer -->
+  <div class="drawer-backdrop hidden" id="drawerBackdrop"></div>
+  <aside class="watchlist-drawer" id="watchlistDrawer" aria-label="Your Watchlist">
+    <div class="drawer-header">
+      <h3>Your Science Watchlist</h3>
+      <button class="icon-btn" id="closeDrawerBtn" aria-label="Close Watchlist">&times;</button>
+    </div>
+    <div class="drawer-body" id="watchlistItems"></div>
+    <div class="drawer-footer">
+      <button class="btn btn-secondary full-width" id="clearWatchlistBtn">Clear Watchlist</button>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
