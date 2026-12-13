@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Veritasium — An Element of Truth | Interactive Science Lab</title>
   <meta name="description" content="Explore physics, engineering, and counterintuitive science inspired by the Veritasium YouTube channel. Interactive simulations, misconception quiz, and episode explorer for all ages." />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -25,6 +26,7 @@
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#labs">Physics Labs</a>
         <a href="#quiz">Misconception Quiz</a>
+        <a href="#facts">Science Facts</a>
         <a href="#episodes">Episodes</a>
         <a href="#method">The Method</a>
       </nav>
@@ -87,7 +89,7 @@
           <span class="pulse-dot"></span>
           Interactive Science &amp; Engineering Discovery Hub
         </div>
-        <h1>Question Your Intuition. <span class="gradient-text">Discover the Truth.</span></h1>
+        <h1>Think Like a Physicist. <span class="gradient-text">Break Your Intuition.</span></h1>
         <p class="hero-lead" data-adaptive="hero-lead">
           Inspired by Derek Muller’s <strong>Veritasium</strong>, this playground turns counterintuitive physics into hands-on experiments. Don’t just watch science—test your predictions, break your assumptions, and watch the universe surprise you.
         </p>
@@ -362,6 +364,7 @@
           <h3 id="summaryHeadline"></h3>
           <p id="summaryCopy"></p>
           <button class="btn btn-primary" id="restartQuizBtn">Play Again</button>
+          <button class="btn btn-secondary" id="shareScoreBtn" type="button">Copy My Score</button>
         </div>
       </div>
     </div>
@@ -393,6 +396,7 @@
           <button class="pill" data-cat="Investigative">Investigative</button>
           <button class="pill" data-cat="Space">Space</button>
         </div>
+          <button class="btn btn-primary" id="randomEpBtn" type="button">Surprise Me</button>
       </div>
 
       <div class="episodes-grid" id="episodesGrid"></div>
@@ -427,7 +431,18 @@
       </div>
     </div>
   </section>
-
+<section class="section" id="facts">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-kicker">Quick Curiosity</span>
+      <h2>Mind-Bending Science Facts</h2>
+    </div>
+    <div class="fact-box">
+      <p id="factText">A single teaspoon of neutron star matter would weigh roughly 6 billion tons on Earth.</p>
+      <button class="btn btn-primary" id="nextFactBtn" type="button">Next Fact &rarr;</button>
+    </div>
+  </div>
+</section>
   <!-- Footer -->
   <footer class="footer">
     <div class="container footer-inner">

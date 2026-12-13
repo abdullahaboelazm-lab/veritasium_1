@@ -1136,6 +1136,15 @@
       }
       saveWatchlist();
     }
+    const shareBtn = document.getElementById("shareScoreBtn");
+shareBtn.addEventListener("click", () => {
+  const rank = document.getElementById("rankBadge").textContent;
+  const text = `I scored ${state.quizScore}/${QUIZ_QUESTIONS.length} (${rank}) on the Veritasium Misconception Challenge!`;
+  navigator.clipboard.writeText(text).then(() => {
+    shareBtn.textContent = "Copied!";
+    setTimeout(() => { shareBtn.textContent = "Copy My Score"; }, 2000);
+  });
+});
 
     function renderWatchlist() {
       const countEl = document.getElementById("watchlistCount");
@@ -1216,7 +1225,13 @@
         renderEpisodes();
       });
     });
-
+  document.getElementById("randomEpBtn").addEventListener("click", () => {
+  const pick = EPISODES[Math.floor(Math.random() * EPISODES.length)];
+  activeCat = "All";
+  filterBtns.forEach((b) => b.classList.toggle("active", b.dataset.cat === "All"));
+  searchInput.value = pick.title;
+  renderEpisodes();
+});
     // Drawer controls
     const drawer = document.getElementById("watchlistDrawer");
     const backdrop = document.getElementById("drawerBackdrop");
@@ -1278,5 +1293,16 @@
     initSlinkyLab();
     initQuiz();
     initEpisodes();
+    const FACTS = [
+  "A single teaspoon of neutron star matter would weigh roughly 6 billion tons on Earth.",
+  "You can never measure the one-way speed of light—only the round-trip average.",
+  "Trees get almost all of their solid mass from carbon dioxide in the air, not from the soil.",
+  "Bananas are slightly radioactive because they naturally contain potassium-40."
+];
+let factIdx = 0;
+document.getElementById("nextFactBtn").addEventListener("click", () => {
+  factIdx = (factIdx + 1) % FACTS.length;
+  document.getElementById("factText").textContent = FACTS[factIdx];
+});
   });
 })();
