@@ -16,6 +16,20 @@ Everything runs on plain HTML, CSS, and JavaScript. No frameworks, no npm instal
 - **Episode Explorer & Watchlist:** Browse 10 classic Veritasium episodes with custom SVG artwork, search by keyword, filter by topic, and save videos to a slide-out Watchlist with quick links to find them on YouTube.
 - **Light/Dark Mode & Saved State:** Your theme, depth mode, and Watchlist are saved automatically in your browser's `localStorage`.
 
+## Edits Made
+
+- **Typography:** Switched the site font to **Space Grotesk**.
+- **Color Palette:** Changed the accent colors to **emerald and teal**.
+- **Hero Headline:** Updated the main headline copy to *"Think Like a Physicist. Break Your Intuition."*
+- **3D `Ve` Tile Styling:** Restyled the 3D periodic table card with a **deep cosmic purple** gradient.
+- **Card Styling:** Adjusted the custom card border-radius for softer, more rounded corners (`24px`).
+
+## New Features Added
+
+- **Surprise Me Episode Picker:** Added a button in the Episode Explorer that selects a random episode and filters directly to it.
+- **Copy My Score Button:** Added a button on the quiz results screen to copy your final Truth Score and rank to the clipboard in one click.
+- **Mind-Bending Science Facts Generator:** Added a dedicated section above the footer (with a link in the navigation bar) that lets users click through surprising science facts.
+
 ## Files
 
 ```text
